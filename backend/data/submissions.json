@@ -1,0 +1,162 @@
+[
+  {
+    "type": "patient",
+    "phone": "1234567890",
+    "email": "test@example.com",
+    "password": "secret",
+    "dob": "2000-01-01",
+    "name": "Test Patient",
+    "address": "Test Address",
+    "createdAt": "2026-07-20T15:27:54.814Z"
+  },
+  {
+    "type": "new-patient",
+    "password": "demo123",
+    "email": "demo@example.com",
+    "userId": "demopatient",
+    "dob": "1998-05-10",
+    "address": "Demo Address",
+    "phone": "9999999999",
+    "name": "Demo Patient",
+    "createdAt": "2026-07-20T15:39:23.415Z"
+  },
+  {
+    "type": "existing-patient",
+    "password": "demo123",
+    "userId": "demopatient",
+    "createdAt": "2026-07-20T15:39:32.209Z"
+  },
+  {
+    "type": "existing-patient",
+    "password": "demo123",
+    "userId": "demopatient",
+    "createdAt": "2026-07-20T15:40:26.680Z"
+  },
+  {
+    "type": "new-patient",
+    "password": "demo123",
+    "email": "demo@example.com",
+    "userId": "demopatient",
+    "dob": "1998-05-10",
+    "address": "Demo Address",
+    "phone": "9999999999",
+    "name": "Demo Patient",
+    "createdAt": "2026-07-20T15:40:55.676Z"
+  },
+  {
+    "type": "existing-patient",
+    "password": "demo123",
+    "userId": "demopatient",
+    "createdAt": "2026-07-20T15:41:11.047Z"
+  },
+  {
+    "type": "new-patient",
+    "name": "Ravi",
+    "age": "32",
+    "village": "Naldurg",
+    "gender": "Male",
+    "district": "Osmanabad",
+    "taluka": "Tuljapur",
+    "pincode": "413602",
+    "createdAt": "2026-07-27T06:17:13.590Z"
+  },
+  {
+    "type": "new-patient",
+    "name": "Ravi",
+    "age": "32",
+    "village": "Naldurg",
+    "gender": "Male",
+    "district": "Osmanabad",
+    "taluka": "Tuljapur",
+    "pincode": "413602",
+    "createdAt": "2026-07-27T06:18:18.472Z"
+  },
+  {
+    "type": "new-patient",
+    "name": "Ravi",
+    "age": "32",
+    "village": "Naldurg",
+    "gender": "Male",
+    "district": "Osmanabad",
+    "taluka": "Tuljapur",
+    "pincode": "413602",
+    "createdAt": "2026-07-27T06:18:33.233Z"
+  },
+  {
+    "type": "new-patient",
+    "name": "Ravi",
+    "age": "32",
+    "village": "Naldurg",
+    "gender": "Male",
+    "district": "Osmanabad",
+    "taluka": "Tuljapur",
+    "pincode": "413602",
+    "createdAt": "2026-07-27T06:19:41.511Z"
+  },
+  {
+    "type": "new-patient",
+    "name": "vaibhav",
+    "age": "17",
+    "village": "keshegaon",
+    "gender": "Male",
+    "district": "Osmanabad",
+    "taluka": "Tuljapur",
+    "pincode": "413602",
+    "createdAt": "2026-07-27T06:34:08.018Z"
+  },
+  {
+    "type": "new-patient",
+    "name": "Terminal Check",
+    "age": "25",
+    "village": "X",
+    "gender": "Male",
+    "district": "Osmanabad",
+    "taluka": "Tuljapur",
+    "pincode": "413602",
+    "createdAt": "2026-07-27T06:34:38.593Z"
+  },
+  {
+    "type": "new-patient",
+    "name": "vaibhav dayanand mahabole",
+    "age": "20",
+    "village": "keshegaon",
+    "gender": "Male",
+    "district": "Osmanabad",
+    "taluka": "Tuljapur",
+    "pincode": "413602",
+    "createdAt": "2026-07-27T06:45:42.726Z"
+  },
+  {
+    "type": "new-patient",
+    "name": "rohan",
+    "age": "20",
+    "village": "naldurg",
+    "gender": "Male",
+    "district": "Osmanabad",
+    "taluka": "Tuljapur",
+    "pincode": "413602",
+    "createdAt": "2026-07-27T06:51:43.634Z"
+  },
+  {
+    "type": "new-patient",
+    "name": "samarth kedarnath kadare",
+    "age": "18",
+    "village": "achaler",
+    "gender": "Male",
+    "district": "Osmanabad",
+    "taluka": "Tuljapur",
+    "pincode": "413602",
+    "createdAt": "2026-07-27T06:52:52.466Z"
+  },
+  {
+    "type": "new-patient",
+    "name": "vaibhav",
+    "age": "20",
+    "village": "keshegaon",
+    "gender": "Male",
+    "district": "Osmanabad",
+    "taluka": "Tuljapur",
+    "pincode": "413602",
+    "createdAt": "2026-07-27T07:02:09.009Z"
+  }
+]

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient Records | Sub District Hospital Nuldurg</title>
+  <style>
+    :root { --primary: #1f4e79; --surface: #fff; --border: #dce7f3; --text: #233447; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--text); background: #f5f8fc; }
+    main { max-width: 1250px; margin: 40px auto; padding: 0 20px; }
+    .panel { padding: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 10px 25px rgb(15 35 58 / 8%); }
+    h1 { margin: 0; color: var(--primary); }
+    .toolbar { display: flex; gap: 12px; justify-content: space-between; align-items: center; flex-wrap: wrap; margin: 20px 0; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button, a { border: 0; border-radius: 8px; padding: 10px 16px; color: #fff; background: var(--primary); font: inherit; text-decoration: none; cursor: pointer; }
+    button.danger { background: #b42318; }
+    .count { font-weight: 600; color: #526274; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; min-width: 850px; border-collapse: collapse; }
+    th, td { padding: 13px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: #163b57; background: #eef6fc; }
+    tbody tr:hover { background: #f7fbff; }
+    .message { text-align: center; color: #526274; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Patient Records</h1>
+      <div class="toolbar">
+        <span id="recordCount" class="count">Loading records…</span>
+        <div class="actions">
+          <button type="button" id="refreshButton">Refresh</button>
+          <a href="/">Back to home</a>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Age</th><th>Village</th><th>Gender</th><th>District</th><th>Taluka</th><th>Pincode</th><th>Action</th></tr></thead>
+          <tbody id="recordsBody"><tr><td class="message" colspan="8">Loading patient records…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script>
+    const API_BASE = location.port === '5500' || location.port === '5501' ? 'http://localhost:3000' : '';
+    const tbody = document.getElementById('recordsBody');
+    const count = document.getElementById('recordCount');
+
+    function cell(value, fallback = '-') {
+      const td = document.createElement('td');
+      td.textContent = value || fallback;
+      return td;
+    }
+
+    async function deletePatient(id) {
+      if (!id || !confirm('Delete this patient record?')) return;
+      const response = await fetch(`${API_BASE}/api/patients/${encodeURIComponent(id)}`, { method: 'DELETE' });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || 'Unable to delete patient.');
+      await loadPatients();
+    }
+
+    async function loadPatients() {
+      tbody.replaceChildren();
+      count.textContent = 'Loading records…';
+      try {
+        const response = await fetch(`${API_BASE}/api/patients`);
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || 'Unable to load patient records.');
+        const patients = result.patients || [];
+        count.textContent = `${patients.length} record${patients.length === 1 ? '' : 's'}`;
+        if (!patients.length) {
+          tbody.innerHTML = '<tr><td class="message" colspan="8">No patient records found.</td></tr>';
+          return;
+        }
+        for (const patient of patients) {
+          const row = document.createElement('tr');
+          row.append(cell(patient.name), cell(patient.age), cell(patient.village), cell(patient.gender));
+          row.append(cell(patient.district, 'Osmanabad'), cell(patient.taluka, 'Tuljapur'), cell(patient.pincode, '413602'));
+          const action = document.createElement('td');
+          const button = document.createElement('button');
+          button.className = 'danger'; button.type = 'button'; button.textContent = 'Delete';
+          button.addEventListener('click', () => deletePatient(patient.id).catch(error => alert(error.message)));
+          action.append(button); row.append(action); tbody.append(row);
+        }
+      } catch (error) {
+        count.textContent = 'Unable to load records';
+        tbody.innerHTML = '<tr><td class="message" colspan="8">Unable to load patient records. Make sure the backend is running.</td></tr>';
+      }
+    }
+    document.getElementById('refreshButton').addEventListener('click', loadPatients);
+    loadPatients();
+  </script>
+</body>
+</html>

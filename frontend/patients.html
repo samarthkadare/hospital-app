@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Database View</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f8fc;
+            color: #233447;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #1f4e79;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #dce7f3;
+            text-align: left;
+        }
+        th {
+            background: #f0f6fb;
+        }
+        .btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            background: #1f4e79;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+        .btn-danger {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Patient Database Records</h1>
+        <a class="btn" href="/">Back to Home</a>
+        <button class="btn" onclick="loadData()">Refresh</button>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Village</th>
+                    <th>Gender</th>
+                    <th>District</th>
+                    <th>Taluka</th>
+                    <th>Pincode</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="recordsBody">
+                <tr><td colspan="8">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const API_BASE = (function() {
+            const origin = window.location.origin;
+            if (origin.includes('5500') || origin.includes('5501')) {
+                return 'http://localhost:3000';
+            }
+            return '';
+        })();
+
+        async function loadData() {
+            const tbody = document.getElementById('recordsBody');
+            try {
+                const response = await fetch(API_BASE + '/api/patients');
+                const result = await response.json();
+                const patients = result.patients || [];
+
+                if (!patients.length) {
+                    tbody.innerHTML = '<tr><td colspan="8">No patient data found.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = patients.map(patient => `
+                    <tr>
+                        <td>${patient.name || '-'}</td>
+                        <td>${patient.age || '-'}</td>
+                        <td>${patient.village || '-'}</td>
+                        <td>${patient.gender || '-'}</td>
+                        <td>${patient.district || 'Osmanabad'}</td>
+                        <td>${patient.taluka || 'Tuljapur'}</td>
+                        <td>${patient.pincode || '413602'}</td>
+                        <td><button class="btn btn-danger" onclick="deletePatient('${patient.id || ''}')">Delete</button></td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                tbody.innerHTML = '<tr><td colspan="8">Unable to load patient data.</td></tr>';
+            }
+        }
+
+        async function deletePatient(id) {
+            if (!id) return;
+            if (!confirm('Delete this patient record?')) return;
+
+            try {
+                const response = await fetch(API_BASE + '/api/patients/' + id, { method: 'DELETE' });
+                const result = await response.json();
+                alert(result.message || 'Patient deleted.');
+                loadData();
+            } catch (error) {
+                alert('Unable to delete patient.');
+            }
+        }
+
+        loadData();
+    </script>
+</body>
+</html>

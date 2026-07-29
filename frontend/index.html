@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sub District Hospital Nuldurg - Your Health, Our Priority</title>
+    <style>
+        :root {
+            --primary: #1f4e79;
+            --primary-dark: #163b57;
+            --accent: #2f9e8e;
+            --text: #233447;
+            --muted: #627085;
+            --surface: #ffffff;
+            --surface-alt: #f5f8fc;
+            --border: #dce7f3;
+            --shadow: 0 14px 34px rgba(15, 35, 58, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, #f7fbff 0%, #eef4f8 45%, #f3f8ff 100%);
+            min-height: 100vh;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.25rem;
+            flex: 1;
+            justify-content: center;
+            margin-left: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #f3f8ff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, #2a7f77 100%);
+            color: white;
+            box-shadow: 0 8px 18px rgba(47, 158, 142, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(47, 158, 142, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: #f7fbff;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(120deg, rgba(15, 36, 64, 0.95) 0%, rgba(47, 158, 142, 0.9) 100%), radial-gradient(circle at top left, rgba(255,255,255,0.2), transparent 45%);
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 110px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 2rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 15px 40px;
+            font-size: 16px;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #f7fbff 0%, #eef4fb 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 3rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 36px rgba(15, 35, 58, 0.12);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Doctors Section */
+        .doctors {
+            padding: 80px 20px;
+            background: var(--surface);
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .doctor-card {
+            background: var(--surface);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .doctor-image {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 80px;
+        }
+
+        .doctor-info {
+            padding: 1.5rem;
+        }
+
+        .doctor-info h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .doctor-specialty {
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-contact {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-content h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            font-size: 28px;
+        }
+
+        .about-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: var(--muted);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .stat-label {
+            color: var(--primary);
+            margin-top: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 20px;
+            background: var(--surface);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 32px;
+            color: var(--accent);
+            min-width: 40px;
+        }
+
+        .contact-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .patients-list-section {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #f7fbff 0%, #eef4fb 100%);
+        }
+
+        .patients-list-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .patients-list-header .section-description {
+            color: var(--muted);
+            max-width: 720px;
+            line-height: 1.7;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .patient-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px;
+        }
+
+        .patient-table th,
+        .patient-table td {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .patient-table th {
+            background: linear-gradient(135deg, #eef7fb 0%, #f4fbff 100%);
+            color: var(--primary-dark);
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+
+        .patient-table tbody tr:nth-child(odd) {
+            background: #fcfdff;
+        }
+
+        .patient-table tbody tr:hover {
+            background: #e9f4ff;
+        }
+
+        .patients-record-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .record-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: #e7f5ff;
+            color: #0d3f6f;
+            font-weight: 700;
+        }
+
+        .patient-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            background: #fbfdff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(47, 158, 142, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown > a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .nav-dropdown:hover .dropdown-menu,
+        .nav-dropdown:focus-within .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            left: 0;
+            min-width: 220px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 0.5rem;
+            z-index: 1001;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            color: var(--primary);
+            padding: 0.7rem 0.9rem;
+            border-radius: 8px;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--surface-alt);
+            color: var(--primary-dark);
+            transform: none;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            overflow-y: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 20px auto;
+            padding: 2rem;
+            border-radius: 16px;
+            width: min(90%, 500px);
+            max-width: 500px;
+            box-shadow: 0 20px 50px rgba(15, 35, 58, 0.16);
+            border: 1px solid var(--border);
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+        }
+
+        .modal-content form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .modal-content .btn-large {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .close {
+            color: #9aa6b2;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #233447;
+        }
+
+        .modal h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-section {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            background: var(--accent-soft);
+            margin-bottom: 1rem;
+        }
+
+        .modal-section h3 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 18px;
+        }
+
+        .modal-section p {
+            margin-bottom: 0.75rem;
+            color: #496070;
+            font-size: 14px;
+        }
+
+        .patient-dashboard {
+            display: none;
+            margin-top: 1.5rem;
+            border: 1px solid var(--border);
+            background: var(--accent-soft);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .patient-dashboard h3 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .patient-dashboard .profile-item {
+            margin-bottom: 0.5rem;
+            color: #3f5161;
+        }
+
+        .patient-dashboard ul {
+            padding-left: 1.2rem;
+            color: #3f5161;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #10304f 0%, #1f4e79 100%);
+            color: white;
+            padding: 3rem 20px 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #dce7f3;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.16);
+            color: #dce7f3;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 80px 20px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                justify-content: center;
+            }
+
+            .logo {
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 0.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .auth-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-large {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    🏥 Sub District Hospital Nuldurg
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#doctors">Doctors</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#">OPD</a>
+                        <div class="dropdown-menu">
+                            <a href="#" onclick="event.preventDefault(); openModal('patientModal');">Patient Registration</a>
+                        </div>
+                    </li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="btn btn-secondary" onclick="document.getElementById('patientRecords').scrollIntoView({ behavior: 'smooth' });">Patient Records</button>
+                    <button class="btn btn-primary" onclick="openModal('doctorModal')">Doctor Login</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Welcome to Sub District Hospital Nuldurg</h1>
+            <p>Providing trusted healthcare services with compassion, care, and community support</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-large" onclick="openModal('patientModal')">OPD Patient Registration</button>
+                <button class="btn btn-secondary btn-large" onclick="openModal('doctorModal')">Doctor Login</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏥</div>
+                    <h3>Emergency Care</h3>
+                    <p>24/7 emergency services with advanced trauma care and life support systems.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👨‍⚕️</div>
+                    <h3>General Medicine</h3>
+                    <p>Comprehensive medical care from experienced general practitioners and specialists.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧬</div>
+                    <h3>Surgical Services</h3>
+                    <p>Advanced surgical procedures with modern operation theaters and expert surgeons.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">👶</div>
+                    <h3>Pediatrics</h3>
+                    <p>Specialized pediatric care for newborns, infants, and children with dedicated team.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🦷</div>
+                    <h3>Dental Care</h3>
+                    <p>Complete dental services including preventive, cosmetic, and restorative treatments.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧠</div>
+                    <h3>Mental Health</h3>
+                    <p>Psychiatric and psychological counseling services for mental wellness and support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="doctors" id="doctors">
+        <div class="container">
+            <h2 class="section-title">Our Medical Team</h2>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-image">👨‍⚕️</div>
+                    <div class="doctor-info">
+                        <h3>Dr. Rajesh Kumar</h3>
+                        <div class="doctor-specialty">Cardiologist</div>
+                        <p>MBBS, MD, DM Cardiology</p>
+                        <div class="doctor-contact">
+                            <p>📧 rajesh@healthcare.com</p>
+                            <p>📞 +91-9876543210</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">👩‍⚕️</div>
+                    <div class="doctor-info">
+                        <h3>Dr. Priya Singh</h3>
+                        <div class="doctor-specialty">Pediatrician</div>
+                        <p>MBBS, DCH, MD Pediatrics</p>
+                        <div class="doctor-contact">
+                            <p>📧 priya@healthcare.com</p>
+                            <p>📞 +91-9876543211</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">👨‍⚕️</div>
+                    <div class="doctor-info">
+                        <h3>Dr. Amit Patel</h3>
+                        <div class="doctor-specialty">Surgeon</div>
+                        <p>MBBS, MS, MCh Surgery</p>
+                        <div class="doctor-contact">
+                            <p>📧 amit@healthcare.com</p>
+                            <p>📞 +91-9876543212</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">👩‍⚕️</div>
+                    <div class="doctor-info">
+                        <h3>Dr. Neha Sharma</h3>
+                        <div class="doctor-specialty">Gynecologist</div>
+                        <p>MBBS, DGO, MD OBG</p>
+                        <div class="doctor-contact">
+                            <p>📧 neha@healthcare.com</p>
+                            <p>📞 +91-9876543213</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">👨‍⚕️</div>
+                    <div class="doctor-info">
+                        <h3>Dr. Vikram Desai</h3>
+                        <div class="doctor-specialty">Neurologist</div>
+                        <p>MBBS, MD, DM Neurology</p>
+                        <div class="doctor-contact">
+                            <p>📧 vikram@healthcare.com</p>
+                            <p>📞 +91-9876543214</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">👩‍⚕️</div>
+                    <div class="doctor-info">
+                        <h3>Dr. Anjali Gupta</h3>
+                        <div class="doctor-specialty">Dermatologist</div>
+                        <p>MBBS, MD Dermatology</p>
+                        <div class="doctor-contact">
+                            <p>📧 anjali@healthcare.com</p>
+                            <p>📞 +91-9876543215</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <h2>About Sub District Hospital Nuldurg</h2>
+                <p>
+                    HealthCare Hospital is one of the leading multi-specialty hospital chains in the country. 
+                    With state-of-the-art facilities and highly experienced medical professionals, we are committed 
+                    to providing exceptional healthcare services to our patients.
+                </p>
+                <p>
+                    Founded in 2010, we have served over 500,000 patients with a success rate of 98.5%. 
+                    Our hospital is equipped with the latest medical technology and operates 24/7 to ensure 
+                    emergency care availability at all times.
+                </p>
+                <p>
+                    We believe in patient-centered care and have a team of 200+ medical professionals including 
+                    doctors, nurses, and support staff dedicated to your wellbeing. Our mission is to make 
+                    healthcare accessible, affordable, and of the highest quality.
+                </p>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">500K+</div>
+                        <div class="stat-label">Patients Treated</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">98.5%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">Medical Staff</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Emergency Care</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h3>Address</h3>
+                            <p>123 Medical Avenue, Healthcare City<br>State - 123456, India</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>Main: +91-1800-123-4567<br>Emergency: +91-1800-999-8888</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>info@healthcare.com<br>support@healthcare.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">⏰</div>
+                        <div>
+                            <h3>Hours</h3>
+                            <p>Mon-Sun: 24/7<br>Emergency: Always Open</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" onsubmit="submitContactForm(event)">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient Registration Modal -->
+    <div id="patientModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('patientModal')">&times;</span>
+            <h2>OPD Patient Registration</h2>
+
+            <div class="modal-section">
+                <h3>New Patient Details</h3>
+                <p>Enter the patient information for OPD registration.</p>
+                <form onsubmit="submitPatientForm(event)">
+                    <div class="form-group">
+                        <label for="patientName">Patient Name</label>
+                        <input type="text" id="patientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientAge">Age</label>
+                        <input type="number" id="patientAge" min="1" max="120" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientVillage">Village</label>
+                        <input type="text" id="patientVillage" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientGender">Gender</label>
+                        <select id="patientGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientDistrict">District</label>
+                        <input type="text" id="patientDistrict" value="Osmanabad" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientTaluka">Taluka</label>
+                        <input type="text" id="patientTaluka" value="Tuljapur" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientPincode">Pincode</label>
+                        <input type="text" id="patientPincode" value="413602" readonly>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">Save Patient</button>
+                </form>
+            </div>
+
+            <div id="patientDashboard" class="patient-dashboard">
+                <h3>Registration Summary</h3>
+                <div class="profile-item"><strong>Name:</strong> <span id="dashName">-</span></div>
+                <div class="profile-item"><strong>Age:</strong> <span id="dashAge">-</span></div>
+                <div class="profile-item"><strong>Village:</strong> <span id="dashVillage">-</span></div>
+                <div class="profile-item"><strong>Gender:</strong> <span id="dashGender">-</span></div>
+                <div class="profile-item"><strong>District:</strong> <span id="dashDistrict">-</span></div>
+                <div class="profile-item"><strong>Taluka:</strong> <span id="dashTaluka">-</span></div>
+                <div class="profile-item"><strong>Pincode:</strong> <span id="dashPincode">-</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctor Login Modal -->
+    <div id="doctorModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('doctorModal')">&times;</span>
+            <h2>Doctor Login</h2>
+            <form onsubmit="submitDoctorLogin(event)">
+                <div class="form-group">
+                    <label for="doctorEmail">Email</label>
+                    <input type="email" id="doctorEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="doctorPassword">Password</label>
+                    <input type="password" id="doctorPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="doctorSpecialty">Specialty</label>
+                    <input type="text" id="doctorSpecialty" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <section class="patients-list-section" id="patientRecords">
+        <div class="container">
+            <div class="patients-list-header">
+                <div>
+                    <h2 class="section-title">Patient Records</h2>
+                    <p class="section-description">View the list of all registered OPD patients below. The data is loaded directly from the backend database so you can verify saved registrations immediately.</p>
+                </div>
+                <button class="btn btn-primary" onclick="loadPatientRecords()">Refresh Records</button>
+            </div>
+            <div class="table-wrapper">
+                <table class="patient-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Village</th>
+                            <th>Gender</th>
+                            <th>District</th>
+                            <th>Taluka</th>
+                            <th>Pincode</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientTableBody">
+                        <tr>
+                            <td colspan="7">Loading patient records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 1rem;"><a href="/patient-table.html" class="btn btn-primary">Open full patient database view</a></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <ul>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#about">Mission & Vision</a></li>
+                        <li><a href="#about">Achievements</a></li>
+                        <li><a href="#about">Awards</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#services">Emergency Care</a></li>
+                        <li><a href="#services">Surgery</a></li>
+                        <li><a href="#services">Pediatrics</a></li>
+                        <li><a href="#services">Mental Health</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#doctors">Find a Doctor</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#home">Home</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <ul>
+                        <li><a href="#">Facebook</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 HealthCare Hospital. All rights reserved. | Privacy Policy | Terms & Conditions</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const API_BASE = (function() {
+            const origin = window.location.origin;
+            if (origin.includes('5500') || origin.includes('5501')) {
+                return 'http://localhost:3000';
+            }
+            return '';
+        })();
+
+        async function postForm(url, data) {
+            const response = await fetch(API_BASE + url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const responseText = await response.text();
+            let result = {};
+
+            try {
+                result = responseText ? JSON.parse(responseText) : {};
+            } catch (error) {
+                result = { ok: false, message: responseText || 'Unexpected server response' };
+            }
+
+            return result;
+        }
+
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/\"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        async function loadPatientRecords() {
+            const tableBody = document.getElementById('patientTableBody');
+            const countLabel = document.getElementById('patientRecordCount');
+            try {
+                const response = await fetch(API_BASE + '/api/patients');
+                const result = await response.json();
+                const patients = result.patients || [];
+                countLabel.textContent = `${patients.length} record${patients.length === 1 ? '' : 's'}`;
+
+                if (!patients.length) {
+                    tableBody.innerHTML = '<tr><td colspan="7">No patient records found.</td></tr>';
+                    return;
+                }
+
+                tableBody.innerHTML = patients.map(patient => `
+                    <tr>
+                        <td>${escapeHtml(patient.name || '-')}</td>
+                        <td>${escapeHtml(patient.age || '-')}</td>
+                        <td>${escapeHtml(patient.village || '-')}</td>
+                        <td>${escapeHtml(patient.gender || '-')}</td>
+                        <td>${escapeHtml(patient.district || 'Osmanabad')}</td>
+                        <td>${escapeHtml(patient.taluka || 'Tuljapur')}</td>
+                        <td>${escapeHtml(patient.pincode || '413602')}</td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                tableBody.innerHTML = '<tr><td colspan="7">Unable to load patient records.</td></tr>';
+            }
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        function renderPatientDashboard(patient) {
+            document.getElementById('dashName').textContent = patient.name || '-';
+            document.getElementById('dashAge').textContent = patient.age || '-';
+            document.getElementById('dashVillage').textContent = patient.village || '-';
+            document.getElementById('dashGender').textContent = patient.gender || '-';
+            document.getElementById('dashDistrict').textContent = patient.district || 'Osmanabad';
+            document.getElementById('dashTaluka').textContent = patient.taluka || 'Tuljapur';
+            document.getElementById('dashPincode').textContent = patient.pincode || '413602';
+            document.getElementById('patientDashboard').style.display = 'block';
+        }
+
+        async function submitPatientForm(event) {
+            event.preventDefault();
+            const form = document.querySelector('#patientModal form');
+            const data = {
+                name: document.getElementById('patientName').value.trim(),
+                age: document.getElementById('patientAge').value,
+                village: document.getElementById('patientVillage').value.trim(),
+                gender: document.getElementById('patientGender').value,
+                district: document.getElementById('patientDistrict').value.trim() || 'Osmanabad',
+                taluka: document.getElementById('patientTaluka').value.trim() || 'Tuljapur',
+                pincode: document.getElementById('patientPincode').value.trim() || '413602',
+                type: 'new-patient'
+            };
+
+            try {
+                const result = await postForm('/api/patients', data);
+                if (result.ok) {
+                    alert(result.message || 'Registration successful.');
+                    renderPatientDashboard(result.patient);
+                    await loadPatientRecords();
+                    form.reset();
+                    document.getElementById('patientDistrict').value = 'Osmanabad';
+                    document.getElementById('patientTaluka').value = 'Tuljapur';
+                    document.getElementById('patientPincode').value = '413602';
+                } else {
+                    alert(result.message || 'Registration failed.');
+                }
+            } catch (error) {
+                alert('Unable to save registration right now.');
+            }
+        }
+
+        async function submitDoctorLogin(event) {
+            event.preventDefault();
+            const form = document.querySelector('#doctorModal form');
+            const data = {
+                email: document.getElementById('doctorEmail').value,
+                password: document.getElementById('doctorPassword').value,
+                specialty: document.getElementById('doctorSpecialty').value
+            };
+
+            try {
+                const result = await postForm('/api/doctors/login', data);
+                alert(result.message || 'Login successful! Redirecting to dashboard...');
+                closeModal('doctorModal');
+                form.reset();
+            } catch (error) {
+                alert('Unable to log in right now.');
+            }
+        }
+
+        async function submitContactForm(event) {
+            event.preventDefault();
+            const form = document.querySelector('.contact-form');
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                message: document.getElementById('message').value
+            };
+
+            try {
+                const result = await postForm('/api/contact', data);
+                alert(result.message || 'Thank you for your message! We will get back to you shortly.');
+                form.reset();
+            } catch (error) {
+                alert('Unable to send your message right now.');
+            }
+        }
+
+        loadPatientRecords();
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

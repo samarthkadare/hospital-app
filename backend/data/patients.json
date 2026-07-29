@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ms2vpzzo",
+    "name": "vaibhav",
+    "age": "20",
+    "village": "keshegaon",
+    "gender": "Male",
+    "district": "Osmanabad",
+    "taluka": "Tuljapur",
+    "pincode": "413602",
+    "email": "",
+    "phone": "",
+    "dob": "",
+    "address": "",
+    "userId": "",
+    "password": "",
+    "createdAt": "2026-07-27T07:02:09.012Z",
+    "history": [
+      {
+        "title": "Account created",
+        "detail": "Patient account created successfully",
+        "createdAt": "2026-07-27T07:02:09.012Z"
+      }
+    ]
+  }
+]
