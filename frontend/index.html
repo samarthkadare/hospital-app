@@ -193,11 +193,20 @@
             border: 1px solid var(--border);
             text-align: center;
             transition: transform 0.3s, box-shadow 0.3s;
+            color: var(--text);
+            font: inherit;
+            cursor: pointer;
+            width: 100%;
         }
 
         .service-card:hover {
             transform: translateY(-6px);
             box-shadow: 0 18px 36px rgba(15, 35, 58, 0.12);
+        }
+
+        .service-card:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 3px;
         }
 
         .service-icon {
@@ -740,7 +749,7 @@
                     </li>
                 </ul>
                 <div class="auth-buttons">
-                    <button class="btn btn-secondary" onclick="document.getElementById('patientRecords').scrollIntoView({ behavior: 'smooth' });">Patient Records</button>
+                    <a class="btn btn-secondary" href="patient-records.html" target="_blank">Patient Records</a>
                     <button class="btn btn-primary" onclick="openModal('doctorModal')">Doctor Login</button>
                 </div>
             </nav>
@@ -764,36 +773,36 @@
         <div class="container">
             <h2 class="section-title">Our Services</h2>
             <div class="services-grid">
-                <div class="service-card">
+                <button class="service-card" type="button" onclick="window.open('emergency-care.html', '_blank', 'noopener')" aria-label="Open Emergency Care department page in a new tab">
                     <div class="service-icon">🏥</div>
                     <h3>Emergency Care</h3>
                     <p>24/7 emergency services with advanced trauma care and life support systems.</p>
-                </div>
-                <div class="service-card">
+                </button>
+                <button class="service-card" type="button" onclick="window.open('general-medicine.html', '_blank', 'noopener')" aria-label="Open General Medicine department page in a new tab">
                     <div class="service-icon">👨‍⚕️</div>
                     <h3>General Medicine</h3>
                     <p>Comprehensive medical care from experienced general practitioners and specialists.</p>
-                </div>
-                <div class="service-card">
+                </button>
+                <button class="service-card" type="button" onclick="window.open('surgical-services.html', '_blank', 'noopener')" aria-label="Open Surgical Services department page in a new tab">
                     <div class="service-icon">🧬</div>
                     <h3>Surgical Services</h3>
                     <p>Advanced surgical procedures with modern operation theaters and expert surgeons.</p>
-                </div>
-                <div class="service-card">
+                </button>
+                <button class="service-card" type="button" onclick="window.open('pediatrics.html', '_blank', 'noopener')" aria-label="Open Pediatrics department page in a new tab">
                     <div class="service-icon">👶</div>
                     <h3>Pediatrics</h3>
                     <p>Specialized pediatric care for newborns, infants, and children with dedicated team.</p>
-                </div>
-                <div class="service-card">
+                </button>
+                <button class="service-card" type="button" onclick="window.open('dental-care.html', '_blank', 'noopener')" aria-label="Open Dental Care department page in a new tab">
                     <div class="service-icon">🦷</div>
                     <h3>Dental Care</h3>
                     <p>Complete dental services including preventive, cosmetic, and restorative treatments.</p>
-                </div>
-                <div class="service-card">
+                </button>
+                <button class="service-card" type="button" onclick="window.open('mental-health.html', '_blank', 'noopener')" aria-label="Open Mental Health department page in a new tab">
                     <div class="service-icon">🧠</div>
                     <h3>Mental Health</h3>
                     <p>Psychiatric and psychological counseling services for mental wellness and support.</p>
-                </div>
+                </button>
             </div>
         </div>
     </section>
@@ -804,9 +813,9 @@
             <h2 class="section-title">Our Medical Team</h2>
             <div class="doctors-grid">
                 <div class="doctor-card">
-                    <div class="doctor-image">👨‍⚕️</div>
+                    <div class="doctor-image"><img src="dharane.jpg" alt="doctor" height="200px" width="300px"></div>
                     <div class="doctor-info">
-                        <h3>Dr. Rajesh Kumar</h3>
+                        <h3>Dr. Avinash Dharne </h3>
                         <div class="doctor-specialty">Cardiologist</div>
                         <p>MBBS, MD, DM Cardiology</p>
                         <div class="doctor-contact">
@@ -1064,39 +1073,6 @@
         </div>
     </div>
 
-    <section class="patients-list-section" id="patientRecords">
-        <div class="container">
-            <div class="patients-list-header">
-                <div>
-                    <h2 class="section-title">Patient Records</h2>
-                    <p class="section-description">View the list of all registered OPD patients below. The data is loaded directly from the backend database so you can verify saved registrations immediately.</p>
-                </div>
-                <button class="btn btn-primary" onclick="loadPatientRecords()">Refresh Records</button>
-            </div>
-            <div class="table-wrapper">
-                <table class="patient-table">
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Age</th>
-                            <th>Village</th>
-                            <th>Gender</th>
-                            <th>District</th>
-                            <th>Taluka</th>
-                            <th>Pincode</th>
-                        </tr>
-                    </thead>
-                    <tbody id="patientTableBody">
-                        <tr>
-                            <td colspan="7">Loading patient records...</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <p style="margin-top: 1rem;"><a href="/patient-table.html" class="btn btn-primary">Open full patient database view</a></p>
-        </div>
-    </section>
-
     <!-- Footer -->
     <footer>
         <div class="container">
@@ -1113,7 +1089,7 @@
                 <div class="footer-section">
                     <h3>Services</h3>
                     <ul>
-                        <li><a href="#services">Emergency Care</a></li>
+                        <li><a href="emergency-care.html" target="_blank" rel="noopener">Emergency Care</a></li>
                         <li><a href="#services">Surgery</a></li>
                         <li><a href="#services">Pediatrics</a></li>
                         <li><a href="#services">Mental Health</a></li>
@@ -1145,13 +1121,10 @@
     </footer>
 
     <script>
-        const API_BASE = (function() {
-            const origin = window.location.origin;
-            if (origin.includes('5500') || origin.includes('5501')) {
-                return 'http://localhost:3000';
-            }
-            return '';
-        })();
+        // When this page is opened through a local live server, send API calls
+        // to the Express backend. When Express serves the page itself, use the
+        // same origin.
+        const API_BASE = window.location.port === '3000' ? '' : 'http://localhost:3000';
 
         async function postForm(url, data) {
             const response = await fetch(API_BASE + url, {
@@ -1170,45 +1143,6 @@
             }
 
             return result;
-        }
-
-        function escapeHtml(value) {
-            return String(value)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/\"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        async function loadPatientRecords() {
-            const tableBody = document.getElementById('patientTableBody');
-            const countLabel = document.getElementById('patientRecordCount');
-            try {
-                const response = await fetch(API_BASE + '/api/patients');
-                const result = await response.json();
-                const patients = result.patients || [];
-                countLabel.textContent = `${patients.length} record${patients.length === 1 ? '' : 's'}`;
-
-                if (!patients.length) {
-                    tableBody.innerHTML = '<tr><td colspan="7">No patient records found.</td></tr>';
-                    return;
-                }
-
-                tableBody.innerHTML = patients.map(patient => `
-                    <tr>
-                        <td>${escapeHtml(patient.name || '-')}</td>
-                        <td>${escapeHtml(patient.age || '-')}</td>
-                        <td>${escapeHtml(patient.village || '-')}</td>
-                        <td>${escapeHtml(patient.gender || '-')}</td>
-                        <td>${escapeHtml(patient.district || 'Osmanabad')}</td>
-                        <td>${escapeHtml(patient.taluka || 'Tuljapur')}</td>
-                        <td>${escapeHtml(patient.pincode || '413602')}</td>
-                    </tr>
-                `).join('');
-            } catch (error) {
-                tableBody.innerHTML = '<tr><td colspan="7">Unable to load patient records.</td></tr>';
-            }
         }
 
         function openModal(modalId) {
@@ -1255,7 +1189,6 @@
                 if (result.ok) {
                     alert(result.message || 'Registration successful.');
                     renderPatientDashboard(result.patient);
-                    await loadPatientRecords();
                     form.reset();
                     document.getElementById('patientDistrict').value = 'Osmanabad';
                     document.getElementById('patientTaluka').value = 'Tuljapur';
@@ -1305,8 +1238,6 @@
                 alert('Unable to send your message right now.');
             }
         }
-
-        loadPatientRecords();
 
         // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {

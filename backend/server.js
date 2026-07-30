@@ -8,7 +8,15 @@ const frontendDir = path.join(__dirname, '..', 'frontend');
 const dataDir = path.join(__dirname, 'data');
 
 const cors = require('cors');
-app.use(cors({ origin: ['http://localhost:5500', 'http://127.0.0.1:5500', 'http://localhost:3000'] }));
+app.use(cors({
+  origin(origin, callback) {
+    // Allow the hospital site when it is served by Express or a local live server.
+    if (!origin || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error('Origin is not allowed by CORS'));
+  }
+}));
 const submissionsFile = path.join(dataDir, 'submissions.json');
 const patientsFile = path.join(dataDir, 'patients.json');
 const tableFile = path.join(dataDir, 'tables.json');

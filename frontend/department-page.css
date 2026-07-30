@@ -1,0 +1,12 @@
+:root { --primary: #1f4e79; --primary-dark: #163b57; --accent: #2f9e8e; --text: #233447; --muted: #627085; --surface: #ffffff; --border: #dce7f3; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; color: var(--text); line-height: 1.6; background: #f4f8fc; }
+header { padding: 18px 5%; color: #fff; background: linear-gradient(135deg, var(--primary-dark), var(--primary)); }
+header a { color: #fff; text-decoration: none; font-weight: 700; }
+main { max-width: 1120px; margin: auto; padding: 48px 20px 64px; }
+.hero { padding: 44px; color: #fff; border-radius: 20px; background: linear-gradient(135deg, var(--primary), var(--accent)); box-shadow: 0 14px 32px rgba(44, 67, 91, .15); }
+.hero p { margin: 0; }.hero h1 { margin: 8px 0; font-size: clamp(2rem, 5vw, 3.2rem); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; margin-top: 28px; }
+.card { padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 8px 22px rgba(15, 35, 58, .06); }
+.card h2 { margin-top: 0; color: var(--primary); font-size: 1.25rem; }.card ul { margin: 0; padding-left: 20px; }
+.note { margin-top: 28px; color: var(--muted); font-size: .95rem; }
