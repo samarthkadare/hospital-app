@@ -1,0 +1,162 @@
+<!-- <!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact | Sub District Hospital Naldurg</title><link rel="stylesheet" href="site-pages.css"></head>
+<body><header><nav class="container"><a class="brand" href="index.html">Sub District Hospital Naldurg</a><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="doctors.html">Doctors</a></li><li><a href="about.html">About</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></nav></header><main class="container"><section class="page-hero"><h1>Contact & Helpline</h1><p>Contact us for hospital information, support or emergency care.</p></section><section class="section contact-layout"><article class="card"><div class="contact-item"><h3>Address</h3><p>123 Medical Avenue, Healthcare City<br>State - 123456, India</p></div><div class="contact-item"><h3>Phone</h3><p>Main: +91-1800-123-4567<br>Emergency: +91-1800-999-8888</p></div><div class="contact-item"><h3>Email</h3><p>info@healthcare.com<br>support@healthcare.com</p></div><div class="contact-item"><h3>Hours</h3><p>Mon–Sun: 24/7<br>Emergency: Always Open</p></div></article><article class="card"><h2>Send us a message</h2><form id="contact-form"><label>Full Name<input name="name" required></label><label>Email Address<input type="email" name="email" required></label><label>Phone Number<input type="tel" name="phone" required></label><label>Message<textarea name="message" required></textarea></label><button class="button" type="submit">Send Message</button></form></article></section></main><footer><div class="container">© 2024 Sub District Hospital Naldurg</div></footer><script>document.getElementById('contact-form').addEventListener('submit', async event => { event.preventDefault(); const form = event.currentTarget; try { const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) }); const result = await response.json(); alert(result.message || 'Thank you for your message.'); if (result.ok) form.reset(); } catch { alert('Unable to send your message right now.'); } });</script></body></html>
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Sub District Hospital Naldurg</title>
+    <link rel="stylesheet" href="site-pages.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="container">
+        <a class="brand" href="index.html">Sub District Hospital Naldurg</a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="doctors.html">Doctors</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- Contact Hero -->
+    <section class="page-hero" style="margin-top:40px;">
+        <h1>Contact &amp; Helpline</h1>
+        <p>
+            Contact us for hospital information, support or emergency care.
+        </p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-layout">
+
+        <!-- Left Card -->
+        <article class="card">
+
+            <div class="contact-item">
+                <h3>Address</h3>
+                <p>
+                    123 Medical Avenue, Healthcare City<br>
+                    State - 123456, India
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <h3>Phone</h3>
+                <p>
+                    Main: +91-1800-123-4567<br>
+                    Emergency: +91-1800-999-8888
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <h3>Email</h3>
+                <p>
+                    info@healthcare.com<br>
+                    support@healthcare.com
+                </p>
+            </div>
+
+            <div class="contact-item">
+                <h3>Hours</h3>
+                <p>
+                    Mon–Sun: 24/7<br>
+                    Emergency: Always Open
+                </p>
+            </div>
+
+        </article>
+
+        <!-- Right Card -->
+        <article class="card">
+
+            <h2>Send us a message</h2>
+
+            <form id="contact-form">
+
+                <label>
+                    Full Name
+                    <input type="text" name="name" required>
+                </label>
+
+                <label>
+                    Email Address
+                    <input type="email" name="email" required>
+                </label>
+
+                <label>
+                    Phone Number
+                    <input type="tel" name="phone" required>
+                </label>
+
+                <label>
+                    Message
+                    <textarea name="message" required></textarea>
+                </label>
+
+                <button class="button" type="submit">
+                    Send Message
+                </button>
+
+            </form>
+
+        </article>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        © 2024 Sub District Hospital Naldurg
+    </div>
+</footer>
+
+<script>
+const API_BASE = window.location.port === "3000" ? "" : "http://localhost:3000";
+
+document.getElementById("contact-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+
+    try {
+        const response = await fetch(API_BASE + "/api/contact", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to send your message.");
+        }
+
+        alert(result.message || "Thank you for your message.");
+
+        if (result.ok) {
+            form.reset();
+        }
+
+    } catch (error) {
+        alert(error.message || "Unable to send your message right now.");
+    }
+});
+</script>
+
+</body>
+</html>

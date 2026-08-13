@@ -223,54 +223,203 @@
       "taluka": "Tuljapur",
       "pincode": "413602",
       "createdAt": "2026-07-29T08:32:39.170Z"
-    }
-  ],
-  "patients": [
+    },
     {
-      "id": "ms5ne9n3",
-      "name": "rohan",
-      "age": "20",
-      "village": "naldurg",
+      "id": 21,
+      "type": "new-patient",
+      "name": "samarth kadare",
+      "age": "21",
+      "village": "achler",
       "gender": "Male",
       "district": "Osmanabad",
       "taluka": "Tuljapur",
       "pincode": "413602",
-      "email": "",
-      "phone": "",
-      "dob": "",
-      "address": "",
-      "userId": "",
-      "password": "",
-      "createdAt": "2026-07-29T05:32:23.247Z",
-      "history": [
-        {
-          "title": "Account created",
-          "detail": "Patient account created successfully",
-          "createdAt": "2026-07-29T05:32:23.247Z"
-        }
-      ]
+      "createdAt": "2026-07-30T15:27:25.338Z"
     },
     {
-      "id": "ms5tu39h",
+      "id": 22,
+      "type": "new-patient",
+      "name": "nagarjun kadare",
+      "age": "54",
+      "village": "achler",
+      "gender": "Male",
+      "district": "Osmanabad",
+      "taluka": "Tuljapur",
+      "pincode": "413602",
+      "createdAt": "2026-07-31T13:47:35.172Z"
+    },
+    {
+      "id": 23,
+      "type": "new-patient",
+      "name": "nagarjun kadare",
+      "age": "54",
+      "village": "achler",
+      "gender": "Male",
+      "district": "Osmanabad",
+      "taluka": "Tuljapur",
+      "pincode": "413602",
+      "createdAt": "2026-07-31T14:08:01.919Z"
+    },
+    {
+      "id": 24,
+      "type": "new-patient",
+      "name": "tushar mhamane",
+      "age": "55",
+      "village": "achler",
+      "gender": "Male",
+      "district": "Osmanabad",
+      "taluka": "Tuljapur",
+      "pincode": "413602",
+      "createdAt": "2026-08-01T05:03:45.343Z"
+    },
+    {
+      "id": 25,
+      "type": "new-patient",
+      "name": "samarth kadare",
+      "age": "18",
+      "village": "achler",
+      "gender": "Male",
+      "district": "Osmanabad",
+      "taluka": "Tuljapur",
+      "pincode": "413602",
+      "createdAt": "2026-08-03T05:37:28.814Z"
+    },
+    {
+      "id": 26,
+      "type": "new-patient",
+      "name": "prajakta",
+      "age": "87",
+      "village": "itkal",
+      "gender": "Female",
+      "district": "Osmanabad",
+      "taluka": "Tuljapur",
+      "pincode": "413602",
+      "createdAt": "2026-08-03T06:53:28.379Z"
+    },
+    {
+      "id": 27,
+      "type": "new-patient",
+      "name": "samarth kadare",
+      "age": "54",
+      "village": "achler",
+      "gender": "Male",
+      "district": "Osmanabad",
+      "taluka": "Tuljapur",
+      "pincode": "413602",
+      "createdAt": "2026-08-05T04:04:52.929Z"
+    },
+    {
+      "id": 28,
+      "type": "new-patient",
+      "name": "samarth kadare",
+      "age": "54",
+      "village": "achler",
+      "gender": "Male",
+      "district": "Osmanabad",
+      "taluka": "lohara",
+      "pincode": "413602",
+      "createdAt": "2026-08-05T04:41:11.789Z"
+    },
+    {
+      "id": 29,
+      "type": "new-patient",
+      "name": "samarth kadare",
+      "age": "54",
+      "village": "achler",
+      "gender": "Male",
+      "district": "Osmanabad",
+      "taluka": "Tuljapur",
+      "pincode": "413602",
+      "createdAt": "2026-08-05T07:18:30.301Z"
+    },
+    {
+      "id": 30,
+      "type": "contact",
+      "name": "Samarth Kadare",
+      "email": "kadaresamarth9@gmail.com",
+      "phone": "7709032909",
+      "message": "hiiiiiiii",
+      "createdAt": "2026-08-05T07:19:36.033Z"
+    },
+    {
+      "id": 31,
+      "type": "doctor-login",
+      "email": "kadaresamarth9@gmail.com",
+      "password": "123456",
+      "specialty": "general",
+      "createdAt": "2026-08-05T07:20:47.700Z"
+    },
+    {
+      "id": 32,
+      "type": "new-patient",
       "name": "vaibhav",
-      "age": "20",
+      "age": "19",
       "village": "keshegaon",
       "gender": "Male",
       "district": "Osmanabad",
       "taluka": "Tuljapur",
       "pincode": "413602",
+      "createdAt": "2026-08-07T04:48:40.099Z"
+    },
+    {
+      "id": 33,
+      "type": "new-patient",
+      "name": "vaibhav",
+      "age": "19",
+      "village": "keshegaon",
+      "gender": "Male",
+      "district": "Osmanabad",
+      "taluka": "Tuljapur",
+      "pincode": "413602",
+      "createdAt": "2026-08-07T07:26:04.224Z"
+    },
+    {
+      "id": 34,
+      "type": "new-patient",
+      "name": "abhay ghughe",
+      "age": "27",
+      "village": "andur",
+      "gender": "Male",
+      "district": "Osmanabad",
+      "taluka": "Tuljapur",
+      "pincode": "413602",
+      "createdAt": "2026-08-07T07:26:36.701Z"
+    },
+    {
+      "id": 35,
+      "type": "new-patient",
+      "name": "samarth kadare",
+      "age": "18",
+      "village": "achler",
+      "gender": "Male",
+      "district": "Osmanabad",
+      "taluka": "lohara",
+      "pincode": "413602",
+      "createdAt": "2026-08-12T05:56:31.028Z"
+    }
+  ],
+  "patients": [
+    {
+      "id": "mspof83e",
+      "name": "samarth kadare",
+      "age": "18",
+      "village": "achler",
+      "gender": "Male",
+      "district": "Osmanabad",
+      "taluka": "lohara",
+      "pincode": "413602",
       "email": "",
       "phone": "",
       "dob": "",
       "address": "",
       "userId": "",
       "password": "",
-      "createdAt": "2026-07-29T08:32:39.173Z",
+      "createdAt": "2026-08-12T05:56:31.034Z",
       "history": [
         {
           "title": "Account created",
           "detail": "Patient account created successfully",
-          "createdAt": "2026-07-29T08:32:39.173Z"
+          "createdAt": "2026-08-12T05:56:31.034Z"
         }
       ]
     }

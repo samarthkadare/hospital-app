@@ -1,7 +1,7 @@
 {
   "name": "sub-district-hospital-backend",
   "version": "1.0.0",
-  "description": "Backend for Sub District Hospital Nuldurg website",
+  "description": "Backend for Sub District Hospital Naldurg website",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

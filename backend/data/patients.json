@@ -1,12 +1,12 @@
 [
   {
-    "id": "ms5ne9n3",
-    "name": "rohan",
-    "age": "20",
-    "village": "naldurg",
+    "id": "mspof83e",
+    "name": "samarth kadare",
+    "age": "18",
+    "village": "achler",
     "gender": "Male",
     "district": "Osmanabad",
-    "taluka": "Tuljapur",
+    "taluka": "lohara",
     "pincode": "413602",
     "email": "",
     "phone": "",
@@ -14,36 +14,12 @@
     "address": "",
     "userId": "",
     "password": "",
-    "createdAt": "2026-07-29T05:32:23.247Z",
+    "createdAt": "2026-08-12T05:56:31.034Z",
     "history": [
       {
         "title": "Account created",
         "detail": "Patient account created successfully",
-        "createdAt": "2026-07-29T05:32:23.247Z"
-      }
-    ]
-  },
-  {
-    "id": "ms5tu39h",
-    "name": "vaibhav",
-    "age": "20",
-    "village": "keshegaon",
-    "gender": "Male",
-    "district": "Osmanabad",
-    "taluka": "Tuljapur",
-    "pincode": "413602",
-    "email": "",
-    "phone": "",
-    "dob": "",
-    "address": "",
-    "userId": "",
-    "password": "",
-    "createdAt": "2026-07-29T08:32:39.173Z",
-    "history": [
-      {
-        "title": "Account created",
-        "detail": "Patient account created successfully",
-        "createdAt": "2026-07-29T08:32:39.173Z"
+        "createdAt": "2026-08-12T05:56:31.034Z"
       }
     ]
   }
