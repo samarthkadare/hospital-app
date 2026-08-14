@@ -1,41 +1,16 @@
 [
   {
-    "id": "msrevdet",
-    "patient_id": "OPD-19080613",
-    "name": "samarth kadare",
-    "age": 19,
-    "village": "achler",
-    "gender": "Male",
-    "district": "Osmanabad",
-    "taluka": "Tuljapur",
-    "pincode": "413602",
-    "createdAt": "2026-08-13T11:04:40.613Z",
-    "supabaseSynced": false
-  },
-  {
-    "id": "msrebsen",
-    "patient_id": "OPD-18166927",
-    "name": "samarth kadare",
-    "age": 77,
-    "village": "achler",
-    "gender": "Male",
-    "district": "Osmanabad",
-    "taluka": "Tuljapur",
-    "pincode": "413602",
-    "createdAt": "2026-08-13T10:49:26.927Z",
-    "supabaseSynced": false
-  },
-  {
-    "id": "msre3wcg",
-    "patient_id": "OPD-17798784",
-    "name": "samarth kadare",
+    "id": "mssgqrxv",
+    "patient_id": "OPD-82691571",
+    "name": "prajakta",
     "age": 18,
-    "village": "achler",
-    "gender": "Male",
+    "village": "naldurg",
+    "gender": "Female",
     "district": "Osmanabad",
     "taluka": "Tuljapur",
     "pincode": "413602",
-    "createdAt": "2026-08-13T10:43:18.784Z",
-    "supabaseSynced": false
+    "createdAt": "2026-08-14T04:44:51.571Z",
+    "supabaseSynced": true,
+    "supabaseId": 21
   }
 ]
